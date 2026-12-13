@@ -1,33 +1,18 @@
 version: 2
 updates:
-  - package-ecosystem: github-actions
-    directory: /
+  # Conservative shared default.
+  #
+  # Language package ecosystems are intentionally not synced from sourcerepo:
+  # Dependabot has no manifest-aware conditionals in this file, so a global
+  # all-ecosystems template creates duplicate PRs and false CI failures in
+  # repos that do not use those ecosystems. Add npm, bun, pip, etc. directly
+  # in a target repo only when that repo actually owns the matching manifest.
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: weekly
-      day: monday
-      time: '09:00'
-      timezone: Asia/Singapore
-    open-pull-requests-limit: 3
-    commit-message:
-      prefix: ci
-    groups:
-      actions:
-        patterns: ['*']
-  - package-ecosystem: pip
-    directory: /tooling
-    schedule:
-      interval: weekly
-      day: monday
-      time: '09:00'
-      timezone: Asia/Singapore
-    open-pull-requests-limit: 3
-    commit-message:
-      prefix: chore
-      include: scope
-    # cyclonedx-bom 7.4 requires chardet >=5.1,<6; revisit with its upgrade.
-    ignore:
-      - dependency-name: chardet
-        versions: [">=6"]
-    groups:
-      tooling:
-        patterns: ['*']
+      interval: "weekly"
+      day: "monday"
+      time: "15:00"
+    labels:
+      - "dependencies"
+      - "github-actions"
